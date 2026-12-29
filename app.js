@@ -9,8 +9,9 @@ const I={tel:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-
 bar.innerHTML=`<a id="back" class="ic" aria-label="رجوع">${ico(I.back)}</a><a id="mark" href="#home" aria-label="الرئيسية">${LOGO}</a><button id="me" class="ic" aria-label="خدماتي" aria-expanded="false" aria-controls="menu">${ico(I.me)}</button><nav id="menu" aria-label="خدماتي" inert><a href="${PORTAL}" target="_blank" rel="noopener">${ico(I.me)}خدماتي</a><a href="#contact">${ico(I.tel)}تواصل</a></nav>`;
 /* one button; its two choices open under it and close by themselves */
 const menu=on=>{const b=$('#me'),m=$('#menu');if(m.inert==!on)return;b.setAttribute('aria-expanded',on);m.inert=!on;m.classList.toggle('on',on)};
-$('#me').onclick=()=>menu($('#menu').inert);$('#menu').onclick=e=>e.target.closest('a')&&menu(false);
+$('#me').onclick=()=>menu($('#menu').inert);$('#menu').onclick=e=>{const a=e.target.closest('a');if(!a)return;menu(false);if(a.hash==location.hash)$('#me').focus()};
 addEventListener('pointerdown',e=>{if(!e.target.closest('#me,#menu'))menu(false)});addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#menu').inert){menu(false);$('#me').focus()}});addEventListener('scroll',()=>menu(false),{passive:true});
+$('#menu').addEventListener('focusout',e=>{if(e.relatedTarget&&!e.relatedTarget.closest('#me,#menu'))menu(false)});
 const callBtn=`<a class="btn" href="tel:${SET.dial||TEL}">${ico(I.tel)}<bdi dir="ltr">${TEL}</bdi></a>`,link=(t,u)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const progHref=id=>'#'+(id=='award'?'award':'p-'+id),needHref=n=>'#'+(n[2].length>1?'need-'+n[0]:'p-'+n[2][0]);
 const markOf=p=>p.m?`<span class="mk" style="-webkit-mask-image:url(${asset(`marks/m-${p.m}.png`)});mask-image:url(${asset(`marks/m-${p.m}.png`)})"></span>`:ico(p.i,34);
@@ -122,7 +123,7 @@ const UP={need:'programs',p:'programs'},at={};let trail=[],cur='',fresh=false;hi
 addEventListener('scroll',()=>{if(cur){at[cur]=scrollY;if(cur=='story')try{sessionStorage.setItem('story',scrollY)}catch{}}dirty()},{passive:true});
 function show(){
  let h=location.hash.slice(1)||'home';const ok=s=>{const[a,...r]=s.split('-'),k=r.join('-');return Object.hasOwn(V,a)&&(a=='need'?NEEDS.some(n=>n[0]==k&&n[2].length>1):a=='p'?Object.hasOwn(PROGRAMS,k)&&!!PROGRAMS[k].s:!k)};if(!ok(h))h='home';if(h==cur)return;
- const[name,...r]=h.split('-');cur='';document.body.classList.toggle('play',name=='home'&&!trail.length&&!calm&&!!W);document.body.dataset.v=name;bar.classList.remove('up');yaw=yawv=0;closeRead&&closeRead();
+ const[name,...r]=h.split('-');cur='';document.body.classList.toggle('play',name=='home'&&!trail.length&&!calm&&!!W);document.body.dataset.v=name;bar.classList.remove('up');yaw=yawv=0;closeRead&&closeRead();menu(false);
  cur=h;if(fresh){trail=[];fresh=false}const first=!trail.length,i=trail.indexOf(h),back=i>=0;if(back)trail.length=i;trail.push(h);let top=back?at[h]||0:0;if(first&&name=='story')try{top=+sessionStorage.getItem('story')||0}catch{}V[name](r.join('-'));measure();scrollTo({top,behavior:'instant'});
  if(name=='story'){sy=cl(scrollY/unit(),0,BEATS.total);storyStep(0);const b=beatAt(sy),k=BEATS[b.m>.5?b.i+1:b.i][0];to(k);/* the rest of the way, nearest first */if(!dead)(async()=>{for(const q of[...BEATS.slice(b.i),...BEATS.slice(0,b.i)])await need(q[0]).catch(()=>{})})()}
  $('#back').href='#'+(trail[trail.length-2]||UP[name]||'home');
