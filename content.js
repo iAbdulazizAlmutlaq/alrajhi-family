@@ -1,6 +1,9 @@
-/* Everything people read. Facts come from alrajhifamily.net. */
-const PORTAL='https://portal.alrajhifamily.net/MyServices/Index';
-const TEL='920009850',MAIL='info@alrajhifamily.net';
+/* Everything people read. Facts come from alrajhifamily.net. In WordPress the page carries what the office wrote (#words), and it wins over the text here. */
+const SET=(()=>{const c=v=>typeof v=='string'?v.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[m]):Array.isArray(v)?v.map(c):v&&typeof v=='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,c(x)])):v;try{return c(JSON.parse(document.getElementById('words').textContent))}catch{return{}}})();
+const asset=p=>(SET.base||'')+p+(SET.ver?'?ver='+SET.ver:'');
+const PORTAL=SET.portal||'https://portal.alrajhifamily.net/MyServices/Index';
+const TEL=SET.tel||'920009850',MAIL=SET.mail||'info@alrajhifamily.net',X=SET.x||'https://twitter.com/alrajhifamily',FLICKR=SET.photos||'https://www.flickr.com/photos/97529024%40N02/';
+const ADDRESS=SET.address||'الرياض، المغرزات، طريق الملك عبدالله، مخرج 10',PRIVACY=SET.base==null?'https://alrajhifamily.net/privacy-policy/':SET.privacy;
 const HOME=[['story','حكايتنا','o-story'],['programs','البرامج','o-prog'],['award','الجائزة','o-award'],['gatherings','اللقاءات','o-meet']];
 const NEEDS=[
  ['study','الدراسة',['award','science'],'<path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.8V16c2.8 2 7.2 2 10 0v-4.2"/>'],
@@ -20,12 +23,14 @@ const PROGRAMS={
  islah:{n:'الإصلاح العائلي',m:'islah',s:'مجلس من العائلة يصلح ذات البين.',l:['وجهاء وكبار سن','طلبة علم وأهل خبرة']},
  house:{n:'بيت العائلة',m:'familyHome',s:'برامج وأنشطة تجمعنا.',l:['للبنين والبنات','لكل الأعمار']},
  lineage:{n:'التوثيق العائلي',m:'twtheeq',s:'نحفظ نسب العائلة وشجرتها.',l:['للأبناء والبنات','قاعدة بيانات للأنساب','طباعة شجرة العائلة']}};
-const AWARD=[['التفوق الدراسي',PORTAL],['حفظ القرآن الكريم',PORTAL],['حفظ السنة النبوية',PORTAL],['الخدمات الاجتماعية',''],['التفوق المهني','']];
+for(const k in SET.programs||{})if(PROGRAMS[k])Object.assign(PROGRAMS[k],{b:undefined},SET.programs[k]);
+const AWARD=SET.award||[['التفوق الدراسي',PORTAL],['حفظ القرآن الكريم',PORTAL],['حفظ السنة النبوية',PORTAL],['الخدمات الاجتماعية',''],['التفوق المهني','']];
 const ROAD=['القويعية','عنيزة','الخبرة','الهلالية','البكيرية'];
-const SIGNS=[['البئر','s-well','حفرها ناصر بن راجح في أرض صلبة'],['المقصورة','s-home','أول بيت للأسرة'],['المسجد','s-mosque','منه تعلّم الأبناء والأحفاد'],['السواني','s-camels','ترفع الماء من البئر']];
+const SIGNS=SET.signs||[['البئر','s-well','حفرها ناصر بن راجح في أرض صلبة'],['المقصورة','s-home','أول بيت للأسرة'],['المسجد','s-mosque','منه تعلّم الأبناء والأحفاد'],['السواني','s-camels','ترفع الماء من البئر']];
 const ADVICE=['أوصانا جدّنا','بتقوى الله','والصبر','والأمانة'];
 /* the family's own text, from the current site, without the marriages and the children's names */
-const FULL=[
+const CLOSE=SET.close||'واليوم نرعى شؤون العائلة ونصل الرحم';
+const FULL=SET.story||[
  'استوطنت قبيلة بني زيد القضاعية القحطانية قرية القويعية، مهاجرةً إليها من جنوب الجزيرة العربية. ومنها أسرة الراجحي، التي عُرفت بهذا الاسم نسبة إلى راجح بن حمد.',
  'في القرن الثاني عشر للهجرة انتقل ناصر بن راجح بن حمد من مقامه في القويعية واستقر في البكيرية، بعد محطات عديدة عرّج فيها على عنيزة ثم الخبرة ثم الهلالية.',
  'سارع الجد ناصر لحفر البئر في أرض صلبة كثيرة الحجارة. ومع قلة الأعوان والأدوات، كان الصبر أداته لتحقيق مآربه، ولم يمضِ وقت حتى اكتحلت عيناه بالماء يتفجر من البئر.',

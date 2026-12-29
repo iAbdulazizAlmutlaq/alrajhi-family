@@ -6,11 +6,10 @@ const ico=(d,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="n
 const LG=['M205 -14C330 120 470 300 530 556','M505 -14C380 120 240 300 168 556','M80 270V12C200 110 300 205 350 300L438 542H262L350 300C400 205 520 85 650 -10'];
 const LOGO=`<svg class="lg" viewBox="50 -15 620 585" aria-hidden="true">${LG.map(d=>`<path d="${d}"/>`).join('')}</svg>`;
 const I={tel:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',me:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/>',back:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',ex:'<path d="M5 4.5 19 19.5M19 4.5 5 19.5"/>'};
-const FLICKR='https://www.flickr.com/photos/97529024%40N02/';
 bar.innerHTML=`<a id="back" class="ic" aria-label="رجوع">${ico(I.back)}</a><a id="mark" href="#home" aria-label="الرئيسية">${LOGO}</a><a id="me" class="ic" href="${PORTAL}" target="_blank" rel="noopener" aria-label="خدماتي">${ico(I.me)}</a><a id="talk" class="ic" href="#contact" aria-label="تواصل">${ico(I.tel)}</a>`;
-const callBtn=`<a class="btn" href="tel:${TEL}">${ico(I.tel)}<bdi dir="ltr">${TEL}</bdi></a>`,link=(t,u)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const callBtn=`<a class="btn" href="tel:${SET.dial||TEL}">${ico(I.tel)}<bdi dir="ltr">${TEL}</bdi></a>`,link=(t,u)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const progHref=id=>'#'+(id=='award'?'award':'p-'+id),needHref=n=>'#'+(n[2].length>1?'need-'+n[0]:'p-'+n[2][0]);
-const markOf=p=>p.m?`<span class="mk" style="-webkit-mask-image:url(marks/m-${p.m}.png);mask-image:url(marks/m-${p.m}.png)"></span>`:ico(p.i,34);
+const markOf=p=>p.m?`<span class="mk" style="-webkit-mask-image:url(${asset(`marks/m-${p.m}.png`)});mask-image:url(${asset(`marks/m-${p.m}.png`)})"></span>`:ico(p.i,34);
 
 /* ---------- the world ---------- */
 const W=makeWorld($('#sky'),{phone:phone(),calm}),S=W?W.S:{};let dead=!W;const flat=()=>{dead=true;document.body.classList.add('flat')};if(dead)flat();
@@ -32,7 +31,7 @@ const SHAPES={
 };
 /* three marks are cut out of a block; in light, the writing itself must shine */
 const LIT=['khebrah','islah','familyHome'],NSHAPE={study:'book',marriage:'pair',help:'door',together:'lanterns'},PSHAPE=p=>p=='science'?'book':'p-'+p;
-for(const p in PROGRAMS)if(PROGRAMS[p].m&&p!='award')SHAPES['p-'+p]={w:3.3,h:4.5,y:2.75,dir:[.12,-.03,1],glyph:async(x,w,h)=>{const i=await pic(`marks/${LIT.includes(PROGRAMS[p].m)?'l':'m'}-${PROGRAMS[p].m}.png`),k=h*.96/i.height;x.drawImage(i,(w-i.width*k)/2,h*.02,i.width*k,h*.96)}};
+for(const p in PROGRAMS)if(PROGRAMS[p].m&&p!='award')SHAPES['p-'+p]={w:3.3,h:4.5,y:2.75,dir:[.12,-.03,1],glyph:async(x,w,h)=>{const i=await pic(asset(`marks/${LIT.includes(PROGRAMS[p].m)?'l':'m'}-${PROGRAMS[p].m}.png`)),k=h*.96/i.height;x.drawImage(i,(w-i.width*k)/2,h*.02,i.width*k,h*.96)}};
 const pic=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;fetch(u).then(r=>r.blob()).then(b=>i.src=URL.createObjectURL(b)).catch(no)});
 const loads={};
 let busy=0;
@@ -73,7 +72,7 @@ function beatAt(y){let i=BEATS.length-1;while(i&&y<STARTS[i])i--;const h=BEATS[i
 const camAt=y=>{const{i,k,m}=beatAt(y),a=BEATS[i][2](k);if(!m)return a;const b=BEATS[i+1][2](0),t=ss(0,1,m),L=(p,q)=>p+(q-p)*t;return{e:V3.mix(a.e,b.e,t),c:V3.mix(a.c,b.c,t),f:L(a.f,b.f),s:[L(a.s[0],b.s[0]),L(a.s[1],b.s[1])],o:.5,water:L(a.water??1,b.water??1),mir:L(a.mir??1,b.mir??1),tint:L(a.tint??0,b.tint??0),veil:L(a.veil,b.veil),side:B.side,lean:.06}};
 const CAPS=[[0,.0,.13,'t0','<h1 class="big">حكايتنا</h1><small>في القرن الثاني عشر الهجري</small><i class="hint"></i>'],
  [1,.0,1,'',`<b class="big">${SIGNS[0][0]}</b><p>${SIGNS[0][2]}</p>`],[2,0,4,'',`<b class="big">${SIGNS[1][0]}</b><p>${SIGNS[1][2]}</p>`],[4,0,1,'',`<b class="big">${SIGNS[2][0]}</b><p>${SIGNS[2][2]}</p>`],[5,0,1,'',`<b class="big">${SIGNS[3][0]}</b><p>${SIGNS[3][2]}</p>`],
- [6,0,1,'',`<small>${ADVICE[0]}</small><b class="big long3">${ADVICE.slice(1).map(t=>`<i>${t}</i>`).join(' ')}</b>`],[7,0,9,'','<h2>واليوم نرعى شؤون العائلة ونصل الرحم</h2><div class="btns"><a class="btn" href="#programs">البرامج</a><button class="btn q" id="full">اقرأ الحكاية</button></div>']];
+ [6,0,1,'',`<small>${ADVICE[0]}</small><b class="big long3">${ADVICE.slice(1).map(t=>`<i>${t}</i>`).join(' ')}</b>`],[7,0,9,'',`<h2>${CLOSE}</h2><div class="btns"><a class="btn" href="#programs">البرامج</a><button class="btn q" id="full">اقرأ الحكاية</button></div>`]];
 /* where on the journey each line shows, in screens from its start */
 const span=(b,a,z)=>[STARTS[b]+BEATS[b][1]*a-(b?.18:9),z==4?STARTS[3]+BEATS[3][1]+.12:z==9?99:STARTS[b]+BEATS[b][1]*z+.12];
 const unit=()=>{const l=$('.long');return l?l.offsetHeight/(BEATS.total+1):innerHeight};
@@ -112,7 +111,7 @@ const V={
   const L=$$('.five button');let now=-1,ang=0,go=0,pulse=0;const pick=i=>{if(i!=now&&now>=0){go+=(i-now)*1.2566;pulse=1}now=i;L.forEach((l,j)=>{l.classList.toggle('on',i==j);l.setAttribute('aria-pressed',i==j)});$('.go-b').innerHTML=AWARD[i][1]?link('ترشّح',AWARD[i][1]):callBtn;dirty()};L.forEach((l,i)=>l.onclick=()=>pick(i));pick(0);
   to('star');view={key:'star',cam:aside('star'),tick(dt){ang+=(go-ang)*(calm?1:1-Math.exp(-dt*2.2));pulse*=Math.exp(-dt*1.7);for(const s of[S.A,S.C])if(s&&s.key=='star'){s.ang=ang;s.pulse=calm?0:pulse}}}},
  gatherings(){app.innerHTML=`<section class="page under"><div class="col in"><h1>نلتقي</h1>${link('الصور',FLICKR)}</div></section>`;to('lanterns');view={key:'lanterns',cam:over('lanterns')}},
- contact(){app.innerHTML=`<section class="page side"><div class="col in"><h1>نسعد بكم</h1>${callBtn}<div class="rowi"><a class="ic" href="mailto:${MAIL}" aria-label="${MAIL}">${ico(I.mail)}</a><a class="ic" href="https://twitter.com/alrajhifamily" target="_blank" rel="noopener" aria-label="إكس">${ico(I.ex)}</a></div><p class="ad">الرياض، المغرزات، طريق الملك عبدالله، مخرج 10<br><a href="https://alrajhifamily.net/privacy-policy/" target="_blank" rel="noopener">سياسة الخصوصية</a></p></div></section>`;to('logo');view={key:'logo',cam:aside('logo')}}
+ contact(){app.innerHTML=`<section class="page side"><div class="col in"><h1>نسعد بكم</h1>${callBtn}<div class="rowi"><a class="ic" href="mailto:${MAIL}" aria-label="${MAIL}">${ico(I.mail)}</a><a class="ic" href="${X}" target="_blank" rel="noopener" aria-label="إكس">${ico(I.ex)}</a></div><p class="ad">${ADDRESS}${PRIVACY?`<br><a href="${PRIVACY}" target="_blank" rel="noopener">سياسة الخصوصية</a>`:''}</p></div></section>`;to('logo');view={key:'logo',cam:aside('logo')}}
 };
 /* moving between pages: back returns to the same place */
 const UP={need:'programs',p:'programs'},at={};let trail=[],cur='',fresh=false;history.scrollRestoration='manual';
