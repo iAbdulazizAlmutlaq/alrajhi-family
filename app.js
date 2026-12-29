@@ -6,7 +6,11 @@ const ico=(d,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="n
 const LG=['M205 -14C330 120 470 300 530 556','M505 -14C380 120 240 300 168 556','M80 270V12C200 110 300 205 350 300L438 542H262L350 300C400 205 520 85 650 -10'];
 const LOGO=`<svg class="lg" viewBox="50 -15 620 585" aria-hidden="true">${LG.map(d=>`<path d="${d}"/>`).join('')}</svg>`;
 const I={tel:'<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',me:'<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.6-4 3.4-6 7-6s6.4 2 7 6"/>',back:'<path d="M9 6l6 6-6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',ex:'<path d="M5 4.5 19 19.5M19 4.5 5 19.5"/>'};
-bar.innerHTML=`<a id="back" class="ic" aria-label="رجوع">${ico(I.back)}</a><a id="mark" href="#home" aria-label="الرئيسية">${LOGO}</a><a id="me" class="ic" href="${PORTAL}" target="_blank" rel="noopener" aria-label="خدماتي">${ico(I.me)}</a><a id="talk" class="ic" href="#contact" aria-label="تواصل">${ico(I.tel)}</a>`;
+bar.innerHTML=`<a id="back" class="ic" aria-label="رجوع">${ico(I.back)}</a><a id="mark" href="#home" aria-label="الرئيسية">${LOGO}</a><button id="me" class="ic" aria-label="خدماتي" aria-expanded="false" aria-controls="menu">${ico(I.me)}</button><nav id="menu" aria-label="خدماتي" inert><a href="${PORTAL}" target="_blank" rel="noopener">${ico(I.me)}خدماتي</a><a href="#contact">${ico(I.tel)}تواصل</a></nav>`;
+/* one button; its two choices open under it and close by themselves */
+const menu=on=>{const b=$('#me'),m=$('#menu');if(m.inert==!on)return;b.setAttribute('aria-expanded',on);m.inert=!on;m.classList.toggle('on',on)};
+$('#me').onclick=()=>menu($('#menu').inert);$('#menu').onclick=e=>e.target.closest('a')&&menu(false);
+addEventListener('pointerdown',e=>{if(!e.target.closest('#me,#menu'))menu(false)});addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#menu').inert){menu(false);$('#me').focus()}});addEventListener('scroll',()=>menu(false),{passive:true});
 const callBtn=`<a class="btn" href="tel:${SET.dial||TEL}">${ico(I.tel)}<bdi dir="ltr">${TEL}</bdi></a>`,link=(t,u)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const progHref=id=>'#'+(id=='award'?'award':'p-'+id),needHref=n=>'#'+(n[2].length>1?'need-'+n[0]:'p-'+n[2][0]);
 const markOf=p=>p.m?`<span class="mk" style="-webkit-mask-image:url(${asset(`marks/m-${p.m}.png`)});mask-image:url(${asset(`marks/m-${p.m}.png`)})"></span>`:ico(p.i,34);
@@ -121,7 +125,7 @@ function show(){
  const[name,...r]=h.split('-');cur='';document.body.classList.toggle('play',name=='home'&&!trail.length&&!calm&&!!W);document.body.dataset.v=name;bar.classList.remove('up');yaw=yawv=0;closeRead&&closeRead();
  cur=h;if(fresh){trail=[];fresh=false}const first=!trail.length,i=trail.indexOf(h),back=i>=0;if(back)trail.length=i;trail.push(h);let top=back?at[h]||0:0;if(first&&name=='story')try{top=+sessionStorage.getItem('story')||0}catch{}V[name](r.join('-'));measure();scrollTo({top,behavior:'instant'});
  if(name=='story'){sy=cl(scrollY/unit(),0,BEATS.total);storyStep(0);const b=beatAt(sy),k=BEATS[b.m>.5?b.i+1:b.i][0];to(k);/* the rest of the way, nearest first */if(!dead)(async()=>{for(const q of[...BEATS.slice(b.i),...BEATS.slice(0,b.i)])await need(q[0]).catch(()=>{})})()}
- $('#back').href='#'+(trail[trail.length-2]||UP[name]||'home');$('#talk').style.display=name=='contact'?'none':'';
+ $('#back').href='#'+(trail[trail.length-2]||UP[name]||'home');
  if(trail.length>1){const t=$('h1',app);if(t){t.tabIndex=-1;t.focus({preventScroll:true})}}dirty();
 }
 /* a page opened directly: back goes up to its parent, in place, so the browser's own back never circles */

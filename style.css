@@ -19,11 +19,12 @@ h1,h2,.big{font-family:var(--T);font-weight:200;line-height:1.25;text-wrap:balan
 #bar>*{pointer-events:auto}#mark{position:absolute;left:50%;top:16px;translate:-50% 0;width:60px;height:52px;display:grid;place-items:center;color:var(--gold);transition:opacity .5s}
 .lg{width:46px;overflow:visible}.lg path{fill:none;stroke:currentColor;stroke-width:19}
 #me{margin-inline-start:auto}
+#menu{position:absolute;inset-inline-end:26px;top:76px;display:grid;padding:8px;border-radius:24px;background:rgba(5,26,34,.86);border:1px solid var(--line);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);opacity:0;visibility:hidden;translate:0 -8px;transition:opacity .3s,translate .3s,visibility .3s}#menu.on{opacity:1;visibility:visible;translate:0 0;transition:opacity .3s,translate .3s}
+#menu a{display:flex;align-items:center;gap:14px;min-height:54px;padding:0 18px 0 30px;border-radius:17px;font:300 19px/1.3 var(--T);transition:background .3s}#menu svg{color:var(--gold);flex:none}#menu a:hover,#menu a:focus-visible{background:rgba(243,200,134,.13);outline-offset:-2px}#me[aria-expanded=true]{color:var(--gold);border-color:rgba(243,200,134,.55)}#bar #me[aria-expanded=true]::after{opacity:0!important}
 .ic{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .3s,border-color .3s,color .3s}
 .ic:hover{color:var(--gold);border-color:rgba(243,200,134,.55)}
-@media(hover:hover){#bar .ic[aria-label]::after{content:attr(aria-label);position:absolute;top:54px;inset-inline-end:50%;translate:-50% 0;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}#bar .ic:hover::after,#bar .ic:focus-visible::after{opacity:1}#bar #me::after,#bar #talk::after{inset-inline-end:0;translate:0 0}#bar #back::after{inset-inline:0 auto;translate:0 0}}
+@media(hover:hover){#bar .ic[aria-label]::after{content:attr(aria-label);position:absolute;top:54px;inset-inline-end:50%;translate:-50% 0;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .25s;pointer-events:none}#bar .ic:hover::after,#bar .ic:focus-visible::after{opacity:1}#bar #me::after{inset-inline-end:0;translate:0 0}#bar #back::after{inset-inline:0 auto;translate:0 0}}
 body[data-v=home] #back,body[data-v=home] #mark{opacity:0;pointer-events:none;visibility:hidden}
-.proto{position:fixed;inset-inline-start:26px;bottom:18px;z-index:4;font-size:13px;font-weight:400;color:var(--ink);text-shadow:0 0 3px #04151c,0 1px 8px #04151c,0 0 18px #04151c;pointer-events:none}
 /* a page is one screen over the world; empty parts let the touch through to it */
 .page{position:relative;z-index:1;min-height:100vh;min-height:100svh;pointer-events:none}.page a,.page button,.page article{pointer-events:auto}
 .in>*{animation:in 1.1s .5s cubic-bezier(.2,.7,.2,1) both}.in>:nth-child(2){animation-delay:.64s}.in>:nth-child(3){animation-delay:.78s}.in>:nth-child(4){animation-delay:.92s}
@@ -71,7 +72,7 @@ body.play .home nav{animation:in 1.6s 2.6s both}body.play .nm{animation:in 1.6s 
 .read article{max-width:680px;margin:auto;padding:110px 26px 120px}.read h2{font-size:clamp(42px,5vw,66px);margin-bottom:30px}.read p{font-size:21px;line-height:2.05;margin-bottom:26px}
 .read .ic{position:fixed;top:20px;inset-inline-start:26px;z-index:1}
 @media(max-width:760px),(orientation:portrait){
- body{font-size:17px}#bar{padding:14px 16px}#mark{top:10px}.proto{inset-inline:0;text-align:center;bottom:9px;font-size:12px}.ic{width:46px;height:46px}
+ body{font-size:17px}#bar{padding:14px 16px}#menu{inset-inline-end:16px;top:68px}#mark{top:10px}.ic{width:46px;height:46px}
  .home{padding:20px 6px 58px}.nm{font-size:23px;gap:8px}.nm .lg{width:50px}.home nav{gap:0;width:100%;justify-content:space-evenly}.home nav a{font-size:clamp(19px,5.5vw,23px);padding:20px 8px 12px}
  .side{align-items:flex-end;padding:0 20px 46px}.side .col{width:100%;gap:14px}.col h1{font-size:clamp(34px,9.6vw,44px)}.col p{font-size:19px}.col ul{font-size:17px;gap:5px}
  .six{gap:9px}.six a{min-height:60px;padding:0 16px;gap:13px;font-size:20px;border-radius:18px}.two{width:100%}.two a{min-height:70px}
